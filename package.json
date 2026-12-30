@@ -4,8 +4,31 @@
   "description": "Native Mistral Vibe ACP provider extension for Oh My Pi (OMP) using Mistral subscription auth and OMP host tools",
   "license": "MIT",
   "repository": "https://github.com/bihius/omp-mistral-acp",
+  "homepage": "https://github.com/bihius/omp-mistral-acp#readme",
+  "bugs": {
+    "url": "https://github.com/bihius/omp-mistral-acp/issues"
+  },
+  "author": "bihius",
+  "keywords": [
+    "omp-plugin",
+    "oh-my-pi",
+    "omp",
+    "omp-extension",
+    "mistral",
+    "mistral-vibe",
+    "acp",
+    "agent-client-protocol",
+    "mcp"
+  ],
+  "files": [
+    "mistral-acp.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "omp": {
-    "extensions": ["./mistral-acp.ts"]
+    "extensions": [
+      "./mistral-acp.ts"
+    ]
   },
   "peerDependencies": {
     "@oh-my-pi/pi-ai": "*",
