@@ -1659,7 +1659,7 @@ class VibeAcpHost implements ProviderSessionState {
 			this.#callRpc("initialize", {
 				protocolVersion: 1,
 				clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-				clientInfo: { name: "omp-mistral-acp", title: "oh-my-pi Mistral Vibe ACP", version: "1.0.0" },
+				clientInfo: { name: "omp-mistral-acp", title: "oh-my-pi Mistral Vibe ACP", version: "0.1.0" },
 			}),
 		);
 	}
