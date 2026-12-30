@@ -2483,9 +2483,12 @@ export default function (pi: ExtensionAPI) {
 		},
 	};
 
+	// OMP requires `apiKey` or `oauth` when defining `models`, even when auth comes from `credentials`.
+	const acpPlaceholderAuth = "unused-by-acp";
+
 	pi.registerProvider(PROVIDER_ID, {
 		baseUrl: "https://acp.local.invalid/",
-		apiKey: "unused-by-acp",
+		apiKey: acpPlaceholderAuth,
 		credentials: vibeCredentials,
 		api: API_ID,
 		rules: { "preserves-max-output-tokens": false },
