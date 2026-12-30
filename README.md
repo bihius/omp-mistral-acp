@@ -8,7 +8,7 @@ Native Mistral Vibe ACP provider extension for [Oh My Pi (OMP)](https://github.c
 ## Why
 
 - **Subscription auth, not API keys.** Strips `MISTRAL_API_KEY` and `MISTRAL_API_KEYS` from the child `vibe-acp` environment so requests use your Vibe subscription quota.
-- **Native OMP host tools.** Routes tool execution through a local loopback HTTP MCP bridge (`127.0.0.1`), keeping OMP's built-in tools available inside Vibe sessions.
+- **Native OMP host tools.** Routes tool execution through a local loopback HTTP Model Context Protocol (MCP) server (`127.0.0.1`), keeping OMP's built-in tools available inside Vibe sessions.
 - **No 60s tool timeout.** Vibe ACP enforces a 60s MCP tool timeout. This extension detaches long-running calls at 50s, cancels cleanly, and resumes on the next turn with `<tool_result>`.
 
 ## Quick Start
@@ -73,7 +73,7 @@ Models load dynamically from `~/.vibe/model_catalog_cache.json`. When the cache 
 
 - **`vibe-acp` on `PATH`** — or set `VIBE_ACP_BIN` / `OMP_VIBE_ACP_AGENT` to an explicit binary path.
 - **Authenticated `vibe` subscription** — run `vibe login` first.
-- **OMP / Bun runtime** — the extension uses `Bun.serve` for the loopback MCP bridge and `Bun.which` to locate `vibe-acp`.
+- **OMP / Bun runtime** — the extension uses `Bun.serve` for the loopback HTTP Model Context Protocol (MCP) server and `Bun.which` to locate `vibe-acp`.
 - **`MISTRAL_API_KEY` / `MISTRAL_API_KEYS` are stripped** from the child `vibe-acp` process so it uses subscription quota instead of API keys.
 
 ## Known Limits & Troubleshooting
